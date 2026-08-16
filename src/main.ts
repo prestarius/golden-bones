@@ -25,7 +25,7 @@ app.innerHTML = `
   <main class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark">🐾</span><div><p class="eyebrow">mała psia przygoda</p><h1>Golden <span>Bones</span></h1></div></div>
-      <div class="score-card"><span>🦴 KOŚCI</span><strong id="score">0</strong><small id="best">⭐ Rekord: 0</small><small id="save">♡ Serduszko za: 50</small></div>
+      <div class="score-card"><span>🦴 KOŚCI</span><strong id="score">0</strong><small id="best">⭐ Rekord: 0</small><small id="save">♡ Serduszko za: 50 punktów</small></div>
     </header>
     <section class="game-card">
       <div class="canvas-wrap"><div class="paper-tape tape-one"></div><div class="paper-tape tape-two"></div><div id="game-layer" class="game-layer"></div></div>
@@ -55,12 +55,14 @@ let particles: Particle[] = []
 let bestScore = Number(localStorage.getItem('golden-bones-best') ?? 0)
 let puppySave = true
 let ending = false
+let roundBeatRecord = false
+let nextHeartScore = 50
 let themeIndex = Math.max(0, Math.min(themes.length - 1, Number(localStorage.getItem('golden-bones-theme') ?? 0)))
 
 function reset() {
   dog = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }]
   direction = 'right'; nextDirection = 'right'; score = 0; running = false
-  scoreEl.textContent = '0'; normalBones = 0; puppySave = false; ending = false; updateBest(); placeCollectible(); particles = []; showStart(); draw()
+  scoreEl.textContent = '0'; normalBones = 0; puppySave = false; ending = false; roundBeatRecord = false; nextHeartScore = 50; updateBest(); placeCollectible(); particles = []; showStart(); draw()
 }
 
 function updateBest() {
@@ -73,9 +75,7 @@ function updateSave() {
   if (!saveEl) return
   if (puppySave) { saveEl.textContent = '💖 Ochrona: TAK'; return }
   if (collectible.kind === 'heart') { saveEl.textContent = '💖 Serduszko czeka!'; return }
-  const progress = normalBones % 50
-  const remaining = progress === 0 ? 50 : 50 - progress
-  saveEl.textContent = `♡ Serduszko za: ${remaining}`
+  saveEl.textContent = `♡ Serduszko za: ${Math.max(0, nextHeartScore - score)} punktów`
 }
 
 function updateThemeButton() {
@@ -97,15 +97,15 @@ function showStart() {
 }
 
 function showGameOver() {
+  if (!ending) return
+  ending = false
   running = false
-  const isNewRecord = score > bestScore
-  if (isNewRecord) { bestScore = score; localStorage.setItem('golden-bones-best', String(bestScore)); updateBest() }
   const messages = ['Zaplątał się w ogonek', 'Ale świetna zabawa!', 'Ten ogonek był naprawdę puszysty!']
-  layer.innerHTML = `<div class="modal"><div class="modal-icon">🐾</div><p class="eyebrow">ups, Goldenek!</p><h2>${messages[Math.floor(Math.random() * messages.length)]}</h2><p>Udało Ci się zebrać:</p><div class="final-score"><strong>${score}</strong> ${score === 1 ? 'kość' : 'kości'}</div><p class="new-record">${isNewRecord ? '🏆 Nowy rekord!' : `⭐ Rekord: ${bestScore}`}</p><button id="restart" class="primary">Jeszcze raz <span>↻</span></button></div>`
+  layer.innerHTML = `<div class="modal"><div class="modal-icon">🐾</div><p class="eyebrow">ups, Goldenek!</p><h2>${messages[Math.floor(Math.random() * messages.length)]}</h2><p>Udało Ci się zdobyć:</p><div class="final-score"><strong>${score}</strong> punktów</div><p class="new-record">${roundBeatRecord ? '🏆 Nowy rekord!' : `⭐ Rekord: ${bestScore}`}</p><button id="restart" class="primary">Jeszcze raz <span>↻</span></button></div>`
   layer.querySelector('button')!.addEventListener('click', start)
 }
 
-function start() { score = 0; normalBones = 0; puppySave = false; ending = false; scoreEl.textContent = '0'; dog = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }]; direction = 'right'; nextDirection = 'right'; placeCollectible(); particles = []; running = true; layer.innerHTML = ''; beep(520, 0.08); lastTime = performance.now(); requestAnimationFrame(loop) }
+function start() { score = 0; normalBones = 0; puppySave = false; ending = false; roundBeatRecord = false; nextHeartScore = 50; scoreEl.textContent = '0'; dog = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }]; direction = 'right'; nextDirection = 'right'; placeCollectible(); particles = []; running = true; layer.innerHTML = ''; beep(520, 0.08); lastTime = performance.now(); requestAnimationFrame(loop) }
 
 function loop(time: number) { if (!running) return; timer += time - lastTime; lastTime = time; const speed = Math.max(175, STEP_MS - Math.floor(score / 5) * 8); if (timer >= speed) { timer = 0; tick() }; draw(); requestAnimationFrame(loop) }
 
@@ -137,8 +137,10 @@ function tick() {
     if (collectedKind === 'heart') puppySave = true
     score += points
     scoreEl.textContent = String(score)
+    if (score > bestScore) { bestScore = score; roundBeatRecord = true; localStorage.setItem('golden-bones-best', String(bestScore)); updateBest() }
     const growth = collectedKind === 'golden' ? 2 : collectedKind === 'bone' && normalBones % 3 === 0 ? 1 : 0
-    const unlockHeart = collectedKind === 'bone' && normalBones % 50 === 0
+    const unlockHeart = collectedKind !== 'heart' && score >= nextHeartScore
+    if (unlockHeart) nextHeartScore += 50
     placeCollectible(unlockHeart ? 'heart' : undefined)
     particles.push({ x: head.x, y: head.y, life: 1, text: collectedKind === 'heart' ? '💖 Ochrona!' : collectedKind === 'golden' ? '+5!' : `+${points}`, color: collectedKind === 'heart' ? '#d7798a' : collectedKind === 'golden' ? '#d48a34' : '#fff4dd' })
     beep(collectedKind === 'heart' ? 820 : collectedKind === 'golden' ? 900 : 720, 0.07)
@@ -232,9 +234,9 @@ function drawDogPart(x: number, y: number, size: number, head: boolean) { const 
 function setDirection(newDirection: Direction) { const opposite: Record<Direction, Direction> = { up: 'down', down: 'up', left: 'right', right: 'left' }; if (opposite[direction] !== newDirection) nextDirection = newDirection }
 function beep(frequency: number, duration: number) { if (!soundOn) return; const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext; if (!AudioContextClass) return; const audio = new AudioContextClass(); const oscillator = audio.createOscillator(); const gain = audio.createGain(); oscillator.frequency.value = frequency; oscillator.type = 'sine'; gain.gain.setValueAtTime(.05, audio.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration); oscillator.connect(gain).connect(audio.destination); oscillator.start(); oscillator.stop(audio.currentTime + duration) }
 
-window.addEventListener('keydown', (event) => { const keys: Record<string, Direction> = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }; if (keys[event.key]) { event.preventDefault(); setDirection(keys[event.key]); if (!running) start() } else if ((event.key === ' ' || event.key === 'Enter') && !running) { event.preventDefault(); start() } })
+window.addEventListener('keydown', (event) => { const keys: Record<string, Direction> = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }; if (keys[event.key]) { event.preventDefault(); if (!ending) { setDirection(keys[event.key]); if (!running) start() } } else if ((event.key === ' ' || event.key === 'Enter') && !running && !ending) { event.preventDefault(); start() } })
 canvas.addEventListener('touchstart', (event) => { const touch = event.changedTouches[0]; swipeStart = { x: touch.clientX, y: touch.clientY } }, { passive: true })
-canvas.addEventListener('touchend', (event) => { if (!swipeStart) return; const touch = event.changedTouches[0]; const dx = touch.clientX - swipeStart.x; const dy = touch.clientY - swipeStart.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) setDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); swipeStart = null; if (!running) start() }, { passive: true })
+canvas.addEventListener('touchend', (event) => { if (!swipeStart) return; const touch = event.changedTouches[0]; const dx = touch.clientX - swipeStart.x; const dy = touch.clientY - swipeStart.y; if (!ending && Math.max(Math.abs(dx), Math.abs(dy)) > 24) { setDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); if (!running) start() }; swipeStart = null }, { passive: true })
 soundButton.addEventListener('click', () => { soundOn = !soundOn; soundButton.textContent = soundOn ? '♫' : '🔇' })
 themeButton.addEventListener('click', () => { themeIndex = (themeIndex + 1) % themes.length; localStorage.setItem('golden-bones-theme', String(themeIndex)); updateThemeButton(); draw() })
 window.addEventListener('resize', draw)

@@ -33,7 +33,7 @@ Piesek przechodzi przez krawędzie planszy i pojawia się po drugiej stronie. Ni
 - złota kość daje 5 punktów i dwa segmenty,
 - piłka tenisowa daje 3 punkty,
 - psi przysmak daje 2 punkty,
-- po każdych 50 zwykłych kości pojawia się serduszko; po zebraniu chroni przed jednym zaplątaniem,
+- po każdych 50 punktach pojawia się serduszko; po zebraniu chroni przed jednym zaplątaniem,
 - najlepszy wynik zapisuje się lokalnie w przeglądarce.
 - przyciskiem w prawym dolnym rogu można zmienić pastelowe otoczenie planszy.
 

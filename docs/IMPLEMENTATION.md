@@ -18,7 +18,7 @@
 - proste dźwięki z Web Audio API,
 - animowane iskierki po zebraniu przedmiotu,
 - łagodne zwiększanie tempa wraz z wynikiem,
-- serduszko ochronne pojawiające się po każdych 50 zwykłych kości; po zebraniu daje „Puppy Save”, który przy zaplątaniu odsyła pieska bezpiecznie na start z zachowaniem punktów.
+- serduszko ochronne pojawiające się po każdych 50 punktach; po zebraniu daje „Puppy Save”, który przy zaplątaniu odsyła pieska bezpiecznie na start z zachowaniem punktów.
 - kołysanie segmentów, merdający ogonek oraz dekoracje kwiatów i chmurek.
 - łagodne zakończenie rundy: serduszka i gwiazdki przed ekranem podsumowania.
 - trzy przełączane pastelowe otoczenia planszy zapamiętywane lokalnie.
