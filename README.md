@@ -1,60 +1,108 @@
 # Golden Bones 🐾
 
-Mała, kolorowa gra webowa dla dzieci inspirowana mechaniką Snake. Gracz prowadzi sympatycznego golden retrievera, zbiera kości i pomaga mu bezpiecznie przemierzać pastelową planszę.
+[![Opublikuj Golden Bones](https://github.com/prestarius/golden-bones/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/prestarius/golden-bones/actions/workflows/deploy-pages.yml)
 
-## Uruchomienie
+Kolorowa gra przeglądarkowa dla dzieci inspirowana klasycznym Snake. Zamiast węża gracz prowadzi sympatycznego golden retrievera, który zbiera kości, piłeczki i przysmaki, rośnie oraz próbuje nie zaplątać się we własny puszysty ogonek.
 
-Wymagany jest Node.js 18+.
+**[Zagraj w Golden Bones](https://prestarius.github.io/golden-bones/)**
+
+Gra została stworzona dla Oli 💛
+
+## O grze
+
+Golden Bones jest niewielką, przyjazną grą bez przemocy i agresywnych komunikatów. Ma pastelowy, ręcznie rysowany klimat dziecięcej książeczki, spokojne tempo oraz łagodną mechanikę ratunku.
+
+Najważniejsze cechy:
+
+- golden retriever z animowanym ciałem i merdającym ogonkiem,
+- sterowanie klawiaturą i gestami na ekranach dotykowych,
+- przechodzenie przez krawędzie planszy,
+- zwykłe i specjalne przedmioty do zebrania,
+- serduszko chroniące przed jednym zaplątaniem,
+- lokalny rekord zapamiętywany przez przeglądarkę,
+- cztery pastelowe krainy: Łąka, Plaża, Jesienny las i Śnieżny ogród,
+- tryb klasyczny, spokojny spacer oraz zabawa bez końca,
+- trzy ustawienia tempa i opcja ograniczenia ruchomych efektów,
+- krótkie misje, album naklejek i garderoba z odblokowywanymi dodatkami,
+- ręczna i automatyczna pauza z bezpiecznym odliczaniem,
+- możliwość działania offline po pierwszym uruchomieniu,
+- polski interfejs i przyjazny ekran zakończenia rundy,
+- interfejs projektowany przede wszystkim dla komputerów, laptopów i tabletów.
+
+## Zasady i punktacja
+
+| Przedmiot | Nagroda | Działanie |
+| --- | ---: | --- |
+| Zwykła kość | +1 punkt | Ogonek rośnie po każdych 3 zwykłych kościach |
+| Psi przysmak | +2 punkty | Dodatkowa nagroda punktowa |
+| Piłka tenisowa | +3 punkty | Dodatkowa nagroda punktowa |
+| Złota kość | +5 punktów | Specjalny wzrost ogonka |
+| Serduszko | ochrona | Pojawia się co 50 punktów i ratuje przed jednym zaplątaniem |
+
+Tempo zaczyna się spokojnie i delikatnie rośnie wraz z postępem. Po wykorzystaniu serduszka piesek wraca na bezpieczny start, zachowując zdobyte punkty.
+
+## Sterowanie
+
+- komputer: strzałki lub `WASD`,
+- tablet: przesunięcie palcem po planszy lub ekranowy krzyżak,
+- rozpoczęcie rundy: przycisk, `Spacja` lub `Enter`.
+
+Piesek nie może natychmiast zawrócić w przeciwnym kierunku.
+
+## Technologie
+
+- Vite,
+- TypeScript,
+- HTML Canvas 2D,
+- CSS,
+- Web Audio API,
+- GitHub Actions i GitHub Pages.
+
+Projekt nie używa frameworka UI ani backendu.
+
+## Uruchomienie lokalne
+
+Wymagany jest Node.js i npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Gra będzie dostępna pod adresem pokazanym przez Vite. Produkcyjną wersję można sprawdzić poleceniem:
+Kompilacja wersji produkcyjnej:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Sterowanie
+Testy reguł gry:
 
-- strzałki lub `WASD` na komputerze,
-- przesunięcie palcem po planszy na telefonie i tablecie,
-- `Spacja` lub `Enter`, aby rozpocząć grę z ekranu startowego.
+```bash
+npm test
+```
 
-Piesek przechodzi przez krawędzie planszy i pojawia się po drugiej stronie. Nie może wejść w swój własny ogonek.
+## Dokumentacja i rozwój
 
-## Zasady
+- [Stan implementacji](docs/IMPLEMENTATION.md)
+- [Audyt i roadmapa](docs/ROADMAP.md)
 
-- zwykła kość daje 1 punkt,
-- ogonek rośnie o jeden segment po każdych 3 zebranych zwykłych kościach,
-- złota kość daje 5 punktów i dwa segmenty,
-- piłka tenisowa daje 3 punkty,
-- psi przysmak daje 2 punkty,
-- po każdych 50 punktach pojawia się serduszko; po zebraniu chroni przed jednym zaplątaniem,
-- najlepszy wynik zapisuje się lokalnie w przeglądarce.
-- przyciskiem w prawym dolnym rogu można zmienić pastelowe otoczenie planszy.
+Roadmapa funkcjonalna została wdrożona. Dokumenty opisują decyzje, pokrycie testami i checklistę kontroli jakości. Telefony pozostają platformą dodatkową i nie są głównym celem projektu.
 
-Gra pozostaje celowo łagodna: tempo zaczyna się spokojnie, a zwiększa się dopiero wraz z wynikiem.
+## Struktura projektu
 
-## Publikacja na GitHub Pages
-
-Projekt zawiera gotowy workflow GitHub Actions w `.github/workflows/deploy-pages.yml`. Po pierwszym wypchnięciu zmian na gałąź `master`:
-
-1. Otwórz w repozytorium **Settings → Pages**.
-2. W sekcji **Build and deployment** wybierz **GitHub Actions**.
-3. Workflow zbuduje grę i opublikuje ją pod adresem `https://prestarius.github.io/golden-bones/`.
-
-Kolejne wypchnięcia na `master` będą automatycznie aktualizowały stronę.
-
-## Struktura
-
-Wersja prototypowa trzyma logikę gry w `src/main.ts`, a styl wizualny w `src/style.css`. Canvas odpowiada za planszę i postać, natomiast HTML/CSS za interfejs, ekrany i HUD. To celowy, lekki fundament bez frameworka UI.
-
-Szczegółowy opis aktualnego stanu, decyzji projektowych i kolejnych etapów znajduje się w [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
+```text
+src/
+├── game/         # czyste reguły, punktacja, tempo i testy
+├── runtime/      # bezpieczny zapis ustawień oraz audio
+├── main.ts       # stan rundy, interfejs i rendering Canvas
+├── style.css     # wygląd strony, HUD-u i ekranów gry
+└── vite-env.d.ts # typy środowiska Vite
+public/
+├── manifest.webmanifest
+└── sw.js         # obsługa działania offline
+```
 
 ## Licencja
 
-Projekt rodzinny / edukacyjny. Do dalszego rozwijania według potrzeb.
+Rodzinny projekt edukacyjny rozwijany jako mała gra webowa.

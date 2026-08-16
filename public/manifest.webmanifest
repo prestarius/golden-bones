@@ -1,0 +1,10 @@
+{
+  "name": "Golden Bones — Psia przygoda",
+  "short_name": "Golden Bones",
+  "description": "Pastelowa gra o goldence zbierającej kości.",
+  "lang": "pl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8eee5",
+  "theme_color": "#f8eee5"
+}

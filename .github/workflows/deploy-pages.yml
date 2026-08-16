@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Zainstaluj zależności
         run: npm ci
+      - name: Uruchom testy
+        run: npm test
       - name: Zbuduj grę
         run: npm run build
       - name: Przygotuj pliki dla GitHub Pages

@@ -1,5 +1,7 @@
 # Golden Bones — dokumentacja implementacji
 
+Główne platformy docelowe to komputery, laptopy i tablety. Telefony są obsługiwane jedynie w trybie best effort i nie wyznaczają głównego kierunku interfejsu.
+
 ## Stan projektu
 
 ### Zaimplementowane
@@ -22,11 +24,28 @@
 - kołysanie segmentów, merdający ogonek oraz dekoracje kwiatów i chmurek.
 - łagodne zakończenie rundy: serduszka i gwiazdki przed ekranem podsumowania.
 - trzy przełączane pastelowe otoczenia planszy zapamiętywane lokalnie.
+- bezpieczny zapis ustawień i rekordu z walidacją,
+- automatyczna pauza po schowaniu karty,
+- ekran zwycięstwa po zapełnieniu całej planszy,
+- poprawna obsługa zwalnianej końcówki ogona oraz złotej kości,
+- współdzielony kontekst audio i odblokowane gesty swipe podczas rundy.
+- jawny stan rundy, anulowanie opóźnionych ekranów oraz odliczanie `3–2–1–START`,
+- ręczna pauza i bezpieczna pauza po ukryciu karty,
+- HUD z punktami, rekordem, ochroną i paskiem postępu do serduszka,
+- trzy tryby gry i trzy ustawienia tempa,
+- tryb „Spokojny spacer” ze stałą prędkością oraz „Zabawa bez końca” z łagodnym ratunkiem,
+- losowane misje, cztery naklejki i garderoba odblokowywana osiągnięciami,
+- cztery krainy zmieniające planszę i kolor interfejsu,
+- udoskonalony Goldenek z mimiką, łapkami, dodatkami i ogonem,
+- większe, pulsujące przedmioty, płynny ruch oraz animowane przejścia przez krawędzie,
+- dostępne dialogi, komunikaty `aria-live`, wyraźny fokus i przyciski tabletowe,
+- zapamiętywanie dźwięku, krainy, ograniczenia animacji, rekordu, garderoby i albumu,
+- manifest aplikacji i service worker umożliwiający działanie offline,
+- 19 testów jednostkowych uruchamianych również przed publikacją.
 
-### Świadomie odłożone
+### Poza zakresem bieżącej wersji
 
-- osobne pliki klas `Game`, `Dog`, `Renderer` itd. — obecny prototyp jest wystarczająco mały, aby jeden moduł pozostał czytelny,
-- prawdziwe ilustracje i sprite'y — obecne kształty Canvas są lekkimi placeholderami w stylu rysunkowym,
+- zewnętrzne sprite'y — oprawa jest celowo rysowana proceduralnie w Canvas,
 - muzyka w tle i pliki audio,
 - przeszkody środowiskowe,
 - osobne poziomy i ekran ukończenia poziomu.
@@ -47,17 +66,15 @@ Jeden przedmiot leży na planszy naraz. Po zebraniu losowany jest następny. Zł
 
 ## Plan kolejnych iteracji
 
-1. Przetestować grę z córką na komputerze i urządzeniu dotykowym.
-2. Dobrać tempo początkowe i częstotliwość przedmiotów specjalnych.
-3. Dodać prawdziwą ilustrację golden retrievera jako asset Canvas/SVG.
-4. Włączyć GitHub Pages w ustawieniach repozytorium i opublikować pierwszą wersję.
+Pełny audyt, zrealizowany backlog i dalsze pomysły znajdują się w [ROADMAP.md](ROADMAP.md). Wyniki kontroli przeglądarkowej opisuje [QA.md](QA.md).
 
 ## Weryfikacja
 
-Podstawowa kontrola jakości:
+Automatyczna kontrola jakości:
 
 ```bash
+npm test
 npm run build
 ```
 
-Powinna zakończyć się bez błędów TypeScript i Vite. Interaktywnie należy sprawdzić start przyciskiem, `Spacją`, klawiaturą, swipe, zawijanie krawędzi, zapis najlepszego wyniku oraz ekran końca gry.
+Oba polecenia są wykonywane w GitHub Actions przed publikacją. Interaktywną checklistę zawiera [QA.md](QA.md).
