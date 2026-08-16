@@ -32,7 +32,7 @@ jobs:
       - name: Zbuduj grę
         run: npm run build
       - name: Przygotuj pliki dla GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
