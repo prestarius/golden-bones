@@ -89,3 +89,47 @@ footer { color: #756159; }.footer-actions, .theme-swatches { display: flex; alig
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (pointer: coarse) and (min-width: 581px) { .controls-hint { display: none; }.dpad { display: flex; } }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
+/* W szerokim oknie boki planszy mieszczą wynik i sterowanie. */
+@media (orientation: landscape) and (min-width: 960px) and (min-height: 560px) {
+  .shell {
+    display: grid;
+    grid-template-areas: "score board play" "score board extras";
+    grid-template-columns: 152px minmax(0, 1fr) 164px;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    gap: 20px 16px;
+    width: min(100%, 1420px);
+    min-height: 100dvh;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .topbar { grid-area: score; flex-direction: column; margin: 0; }
+  .brand { flex-direction: column; text-align: center; }
+  .hud { width: 100%; min-width: 0; grid-template-columns: 1fr; justify-items: center; padding: 14px; }
+  .hud-details { width: 100%; grid-template-columns: 1fr; gap: 5px; text-align: center; }
+  .hud-details > span { text-align: center; }
+  .game-card { display: contents; }
+  .canvas-wrap {
+    grid-area: board;
+    justify-self: center;
+    width: min(100%, 112.5dvh); /* 5:4 przy maksymalnej wysokości 90dvh */
+    box-shadow: 0 0 0 5px var(--paper), 0 8px 0 #eadace;
+  }
+  .canvas-wrap canvas { position: absolute; inset: 0; }
+  .under-board { grid-area: play; align-self: end; flex-direction: column-reverse; padding: 0; }
+  .mission-chip { white-space: normal; text-align: center; }
+  .controls-hint { flex-wrap: wrap; text-align: center; }
+  .controls-hint i { display: none; }
+  .dpad { flex-wrap: wrap; justify-content: center; max-width: 100px; }
+  footer { grid-area: extras; align-self: start; flex-direction: column-reverse; padding: 0; text-align: center; }
+  .footer-actions, .footer-tools { flex-direction: column; }
+  .theme-swatches { display: grid; grid-template-columns: repeat(2, 44px); }
+  .footer-tools { margin: 6px 0 0; padding-top: 14px; }
+  .collection-panel { grid-template-columns: auto 1fr; }
+}
+
+@media (max-width: 580px) {
+  .hud { grid-template-columns: auto minmax(0, 1fr) 44px; }
+}
